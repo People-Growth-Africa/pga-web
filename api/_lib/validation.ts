@@ -460,6 +460,8 @@ const postFields = {
     .array(postSpeakerSchema)
     .max(MAX_SPEAKERS, `A post can have ${MAX_SPEAKERS} speakers or fewer.`)
     .optional(),
+  /** Deprecated UI flag tolerated for backwards-compatibility with cached client bundles */
+  generateMeetLink: z.boolean().optional(),
 };
 
 type PostValues = {
@@ -538,13 +540,13 @@ function normalisePost<T extends PostValues>(value: T): T {
 }
 
 export const postCreateSchema = z
-  .strictObject({ ...postFields })
+  .object({ ...postFields })
   .superRefine(checkPostType)
   .transform(normalisePost);
 
 /** The id is the one field an edit carries that a create does not. */
 export const postUpdateSchema = z
-  .strictObject({ id, ...postFields })
+  .object({ id, ...postFields })
   .superRefine(checkPostType)
   .transform(normalisePost);
 

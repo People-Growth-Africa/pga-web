@@ -120,14 +120,16 @@ export async function pingSession(): Promise<void> {
 }
 
 export async function createPost(draft: PostDraft): Promise<Result<{ post: AdminPost }>> {
-  return authRequest('/api/content/posts', { method: 'PUT', body: draft });
+  const { generateMeetLink, ...payload } = draft as unknown as { generateMeetLink?: unknown };
+  return authRequest('/api/content/posts', { method: 'PUT', body: payload });
 }
 
 export async function updatePost(
   id: string,
   draft: PostDraft,
 ): Promise<Result<{ post: AdminPost }>> {
-  return authRequest('/api/content/post', { method: 'PUT', body: { id, ...draft } });
+  const { generateMeetLink, ...payload } = draft as unknown as { generateMeetLink?: unknown };
+  return authRequest('/api/content/post', { method: 'PUT', body: { id, ...payload } });
 }
 
 export async function setPostStatus(
